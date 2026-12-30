@@ -1,11 +1,9 @@
-// Calendar colors from the supplied GitHub screenshot. Rows run Sunday through Saturday.
-export const total = 169;
-export const rows = [
-  "00000000000002000011001000044242030000000030440000000",
-  "00000000000000000000000400111013110000000002000002000",
-  "00000000000000000000000000021110100000001000000000040",
-  "00001000000000000200000000024113100000000400000000000",
-  "02002000000000000100000000044041100000004300000000000",
-  "01000010000000000110020000201103100000003000000000000",
-  "0000010000000000030000100012211000000000000200000040-",
-];
+﻿// Offline defaults for the editable backup in the studio.
+import snapshot from "./calendar-snapshot.json";
+export const total = snapshot.days.reduce((sum, day) => sum + day.count, 0);
+export const rows = Array.from({ length: 7 }, (_, weekday) =>
+  Array.from(
+    { length: 53 },
+    (_, week) => snapshot.days[week * 7 + weekday]?.level ?? "-",
+  ).join(""),
+);

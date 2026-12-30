@@ -65,7 +65,7 @@ Home uses public/actual image to add on landing page.png with public/portrait-ma
 
 - Set profile.instagram in src/data/profile.ts when available. Add events to src/data/achievements.ts. Each photos array contains paths in public, with the cover first. An empty array uses a typographic print. Use the certificate file ID for a Google Drive certificate.
 - Set each repo in src/data/projects.ts to the full repository URL to enable View Project.
-- The GitHub calendar shows the supplied profile snapshot. The colors in src/data/contributions.ts are activity levels, not daily counts. The public API does not reproduce the full screenshot. Open GitHub leads to the live profile.
+- The GitHub calendar uses the public contribution graph for the configured profile. It refreshes every five minutes while visible. The studio grid is a fallback for outages.
 - With the local server running on port 3000, run node qa/archive.cjs for Chrome visual checks, node qa/ratios.cjs for responsive layout and swipe checks, and node qa/interactions.cjs for albums, zoom, fallback and focus restoration.
 
 The supplied résumé includes a phone number and a link to academic records. Review those and certificate sharing settings before any public release. No additional personal files are required for the local experience. Verified screenshots, repo and demo URLs for each project, optional milestone photos and a head scan would support richer future case studies. Confirm the Winter School date before release. This build follows December 2024 in the résumé, while the brief says 2025. No IEEE UPCON acceptance, review status or paper metadata is asserted. Confirm the current status separately.

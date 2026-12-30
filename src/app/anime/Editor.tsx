@@ -21,7 +21,7 @@ const sections = {
   calendar: [
     "GitHub",
     "/github",
-    "Update the contribution snapshot. Activity statistics follow the grid.",
+    "The chart syncs with GitHub automatically. Edit this backup for times when GitHub is unavailable.",
   ],
   projects: [
     "Projects",
