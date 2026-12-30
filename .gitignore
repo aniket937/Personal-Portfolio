@@ -1,9 +1,55 @@
-﻿node_modules
-.next
-qa
-*.tsbuildinfo
-test-results
-playwright-report
-.env*
+# Dependencies and package manager caches
+node_modules/
+.npm/
+.pnpm-store/
+.pnp.*
+.yarn/*
+!.yarn/patches/
+!.yarn/plugins/
+!.yarn/releases/
+!.yarn/versions/
 
-.portfolio/
+# Next.js, TypeScript and deployment output
+/.next/
+/out/
+/build/
+/dist/
+/.vercel/
+/.turbo/
+/next-env.d.ts
+*.tsbuildinfo
+.eslintcache
+
+# Local configuration, credentials and editor data
+.env*
+!.env.example
+!.env.*.example
+/.portfolio/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local QA captures, test reports and coverage
+/qa/
+/test-results/
+/playwright-report/
+/blob-report/
+/coverage/
+.nyc_output/
+
+# Logs and diagnostics
+*.log
+report.*.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+*.swp
+*.swo
+*~
