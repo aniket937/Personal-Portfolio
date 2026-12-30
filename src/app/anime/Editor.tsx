@@ -140,9 +140,7 @@ async function request(action: string, body?: BodyInit) {
     cache: "no-store",
   });
   const result = await r.json().catch(() => {
-    throw Error(
-      "The local server could not process this change. Check the terminal and retry.",
-    );
+    throw Error("The server could not process this change. Please retry.");
   });
   if (!r.ok) throw Error(result.error || "Request failed");
   return result;
@@ -234,7 +232,18 @@ function Calendar({
     </div>
   );
 }
-export default function Editor() {
+async function upload(file: File, chunkUploads: boolean) {
+  const chunkSize = 4 * 1024 * 1024;
+  if (!chunkUploads || file.size <= chunkSize) return request("upload", file);
+  const parts: string[] = [];
+  for (let offset = 0; offset < file.size; offset += chunkSize) {
+    const part = await request("part", file.slice(offset, offset + chunkSize));
+    parts.push(part.id);
+  }
+  return request("assemble", JSON.stringify({ parts, type: file.type }));
+}
+
+export default function Editor({ chunkUploads }: { chunkUploads: boolean }) {
   const [section, open] = useState<Section>("about"),
     [index, pick] = useState(0);
   const [saved, setSaved] = useState<Snapshot | null>(null),
@@ -297,10 +306,7 @@ export default function Editor() {
               <b>♠</b> Portfolio studio
             </div>
             <h1>Welcome back</h1>
-            <p>
-              Enter the owner key from <code>.portfolio/admin-key.txt</code> in
-              your project folder.
-            </p>
+            <p>Enter your portfolio owner key to sign in.</p>
             <label>
               Access key
               <input
@@ -394,7 +400,7 @@ export default function Editor() {
                   for (const file of files) {
                     if (file.size > 12 * 1024 * 1024)
                       throw Error("Maximum file size is 12 MB");
-                    urls.push((await request("upload", file)).path);
+                    urls.push((await upload(file, chunkUploads)).path);
                   }
                   field(key, many ? urls : urls.at(-1));
                 });
@@ -600,7 +606,7 @@ export default function Editor() {
                     JSON.stringify({ data: draft, revision: saved.revision }),
                   ),
                 );
-                tell("Saved locally");
+                tell("Saved");
               })
             }
           >

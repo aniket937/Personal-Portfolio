@@ -1,6 +1,4 @@
-import { mediaRoot } from "../../../server/store";
-import fs from "node:fs/promises";
-import path from "node:path";
+import { readMedia } from "../../../server/store";
 export async function GET(
   _: Request,
   { params }: { params: Promise<{ file: string }> },
@@ -9,8 +7,9 @@ export async function GET(
   if (!/^[0-9a-f-]{36}\.(webp|pdf)$/.test(file))
     return new Response(null, { status: 404 });
   try {
-    const bytes = await fs.readFile(path.join(mediaRoot, file));
-    return new Response(new Uint8Array(bytes), {
+    const bytes = await readMedia(file);
+    if (!bytes) return new Response(null, { status: 404 });
+    return new Response(bytes, {
       headers: {
         "Content-Type": file.endsWith(".pdf")
           ? "application/pdf"

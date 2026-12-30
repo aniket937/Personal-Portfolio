@@ -8,11 +8,11 @@ import {
   logout,
   readStore,
   save,
-  mediaRoot,
+  writeMedia,
+  stagePart,
+  assembleParts,
 } from "../../../server/store";
 import { schema } from "../../../data/content";
-import fs from "node:fs/promises";
-import path from "node:path";
 import { randomUUID } from "node:crypto";
 import sharp from "sharp";
 const fail = (error: string, status = 400) =>
@@ -20,9 +20,9 @@ const fail = (error: string, status = 400) =>
 const ok = (obj: unknown) =>
   NextResponse.json(obj, { headers: { "Cache-Control": "no-store" } });
 const cookie = "portfolio_owner";
-export function GET(req: NextRequest) {
-  return authorised(req.cookies.get(cookie)?.value)
-    ? ok(readStore())
+export async function GET(req: NextRequest) {
+  return (await authorised(req.cookies.get(cookie)?.value))
+    ? ok(await readStore())
     : ok(null);
 }
 export async function POST(req: NextRequest) {
@@ -37,18 +37,20 @@ export async function POST(req: NextRequest) {
   const action = req.nextUrl.searchParams.get("action");
   const length = Number(req.headers.get("content-length"));
   const max =
-    action === "upload"
-      ? 12 * 1024 * 1024
-      : action === "login"
-        ? 512
-        : 1024 * 1024;
+    action === "part"
+      ? 4 * 1024 * 1024
+      : action === "upload"
+        ? 12 * 1024 * 1024
+        : action === "login"
+          ? 512
+          : 1024 * 1024;
   if (!length || length > max)
     return fail("File or draft exceeds the size limit", 413);
   if (action === "login") {
     const key = (await req.text()).trim();
     if (!matches(key, adminKey())) return fail("Incorrect access key", 403);
-    const response = ok(readStore());
-    response.cookies.set(cookie, login(), {
+    const response = ok(await readStore());
+    response.cookies.set(cookie, await login(), {
       httpOnly: true,
       sameSite: "strict",
       secure: origin.startsWith("https:"),
@@ -57,21 +59,40 @@ export async function POST(req: NextRequest) {
     });
     return response;
   }
-  if (!authorised(req.cookies.get(cookie)?.value))
+  const token = req.cookies.get(cookie)?.value;
+  if (!token || !(await authorised(token)))
     return fail("Session expired. Sign in again.", 401);
   if (action === "previous") {
-    const data = previous();
+    const data = await previous();
     return data ? ok({ data }) : fail("No previous save available.");
   }
   if (action === "logout") {
-    logout();
+    await logout(token);
     const r = ok({});
     r.cookies.set(cookie, "", { maxAge: 0, path: "/api/editor" });
     return r;
   }
-  if (action === "upload") {
-    const buf = Buffer.from(await req.arrayBuffer());
-    const pdf = req.headers.get("content-type") === "application/pdf";
+  if (action === "part" && process.env.BLOB_READ_WRITE_TOKEN)
+    return ok({ id: await stagePart(await req.arrayBuffer()) });
+  if (action === "upload" || action === "assemble") {
+    let buf: Buffer;
+    let pdf = req.headers.get("content-type") === "application/pdf";
+    if (action === "assemble") {
+      const payload = await req.json().catch(() => null);
+      const ids = payload?.parts;
+      if (
+        !process.env.BLOB_READ_WRITE_TOKEN ||
+        !Array.isArray(ids) ||
+        ids.length < 2 ||
+        ids.length > 3 ||
+        !ids.every((id) => typeof id === "string" && /^[a-f0-9-]{36}$/.test(id))
+      )
+        return fail("Invalid upload parts");
+      pdf = payload.type === "application/pdf";
+      buf = await assembleParts(ids);
+    } else {
+      buf = Buffer.from(await req.arrayBuffer());
+    }
     let output: Buffer;
     if (pdf) {
       if (!buf.subarray(0, 5).equals(Buffer.from("%PDF-")))
@@ -89,8 +110,7 @@ export async function POST(req: NextRequest) {
       }
     }
     const name = randomUUID() + (pdf ? ".pdf" : ".webp");
-    await fs.mkdir(mediaRoot, { recursive: true });
-    await fs.writeFile(path.join(mediaRoot, name), output, { flag: "wx" });
+    await writeMedia(name, output);
     return ok({ path: "/media/" + name });
   }
   if (action !== "save" && action !== "validate")
@@ -102,10 +122,11 @@ export async function POST(req: NextRequest) {
     return fail(issue.path.join(" / ") + " · " + issue.message);
   }
   if (action === "validate") return ok({ data: checked.data });
-  if (!save(checked.data, payload.revision))
+  const saved = await save(checked.data, payload.revision);
+  if (!saved)
     return fail(
       "Another tab saved changes. Export this draft before reloading.",
       409,
     );
-  return ok(readStore());
+  return ok(saved);
 }

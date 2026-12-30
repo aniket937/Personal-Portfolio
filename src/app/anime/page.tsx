@@ -6,6 +6,6 @@ export const metadata = {
 };
 export const dynamic = "force-dynamic";
 export default function AdminPage() {
-  adminKey();
-  return <Editor />;
+  if (!process.env.VERCEL) adminKey();
+  return <Editor chunkUploads={Boolean(process.env.BLOB_READ_WRITE_TOKEN)} />;
 }

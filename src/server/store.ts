@@ -1,14 +1,25 @@
-import fs from "node:fs";
+﻿import fs from "node:fs";
 import path from "node:path";
-import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
+import {
+  createHash,
+  randomBytes,
+  randomUUID,
+  timingSafeEqual,
+} from "node:crypto";
+import { get, put, del, BlobPreconditionFailedError } from "@vercel/blob";
 import { defaults, schema, type ContentData } from "../data/content";
 
 const dir = path.join(process.cwd(), ".portfolio");
-export const mediaRoot = path.join(dir, "media");
 const file = path.join(dir, "content.json");
 const session = path.join(dir, "session.json");
 const keyFile = path.join(dir, "admin-key.txt");
+const cloud = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const remote = "editor/content.json";
+const options = { access: "private", addRandomSuffix: false } as const;
+type Snapshot = { revision: number; data: ContentData };
+
 function ensure() {
+  if (process.env.VERCEL) throw Error("Production storage is not configured");
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
 }
 function replace(dest: string, value: unknown) {
@@ -17,25 +28,70 @@ function replace(dest: string, value: unknown) {
   fs.writeFileSync(tmp, JSON.stringify(value, null, 2), { mode: 0o600 });
   fs.renameSync(tmp, dest);
 }
-export function readStore(): { revision: number; data: ContentData } {
-  if (!fs.existsSync(file)) return { revision: 0, data: defaults };
-  const state = JSON.parse(fs.readFileSync(file, "utf8"));
-  return { revision: state.revision, data: schema.parse(state.data) };
+
+async function readPrivate(name: string) {
+  const result = await get(name, { access: "private", useCache: false });
+  if (!result || result.statusCode !== 200) return null;
+  return {
+    value: await new Response(result.stream).json(),
+    // Compressed reads prefix the stored version tag with W/. Blob writes expect the original tag.
+    etag: result.blob.etag.replace(/^W\//, ""),
+  };
 }
-export function previous() {
+async function snapshot() {
+  const blob = cloud ? await readPrivate(remote) : null;
+  const state = cloud
+    ? blob?.value
+    : fs.existsSync(file)
+      ? JSON.parse(fs.readFileSync(file, "utf8"))
+      : null;
+  const current: Snapshot = state
+    ? { revision: state.revision, data: schema.parse(state.data) }
+    : { revision: 0, data: defaults };
+  return { current, etag: blob?.etag, backup: state?.previous };
+}
+export async function readStore() {
+  return (await snapshot()).current;
+}
+export async function previous() {
+  if (cloud) {
+    const data = (await snapshot()).backup;
+    return data ? schema.parse(data) : null;
+  }
   const backup = path.join(dir, "previous.json");
   return fs.existsSync(backup)
     ? schema.parse(JSON.parse(fs.readFileSync(backup, "utf8")).data)
     : null;
 }
-export function save(data: ContentData, revision: number) {
-  const current = readStore();
+export async function save(data: ContentData, revision: number) {
+  const { current, etag } = await snapshot();
   if (current.revision !== revision) return false;
-  replace(path.join(dir, "previous.json"), current);
-  replace(file, { revision: revision + 1, data });
-  return true;
+  const next = { revision: revision + 1, data };
+  if (cloud) {
+    // Commit both versions together. Conditional writes protect concurrent edits.
+    try {
+      await put(remote, JSON.stringify({ ...next, previous: current.data }), {
+        ...options,
+        contentType: "application/json",
+        ifMatch: etag,
+      });
+    } catch (error) {
+      if (
+        error instanceof BlobPreconditionFailedError ||
+        (!etag && (await readStore()).revision !== revision)
+      )
+        return false;
+      throw error;
+    }
+  } else {
+    replace(path.join(dir, "previous.json"), current);
+    replace(file, next);
+  }
+  return next;
 }
 export function adminKey() {
+  if (cloud || process.env.VERCEL)
+    return process.env.PORTFOLIO_ADMIN_KEY?.trim() ?? "";
   ensure();
   if (!fs.existsSync(keyFile))
     fs.writeFileSync(keyFile, randomBytes(24).toString("base64url") + "\n", {
@@ -53,16 +109,70 @@ export function matches(a: string, b: string) {
     timingSafeEqual(left, right)
   );
 }
-export function login() {
+function sessionPath(token: string) {
+  return (
+    "sessions/" + createHash("sha256").update(token).digest("hex") + ".json"
+  );
+}
+export async function login() {
   const token = randomBytes(32).toString("hex");
-  replace(session, { token, until: Date.now() + 8 * 3600000 });
+  const until = Date.now() + 8 * 3600000;
+  if (cloud)
+    await put(sessionPath(token), JSON.stringify({ until }), {
+      ...options,
+      ttlDays: 1,
+    });
+  else replace(session, { token, until });
   return token;
 }
-export function authorised(token?: string) {
-  if (!token || !fs.existsSync(session)) return false;
+export async function authorised(token?: string) {
+  if (!token || !/^[a-f0-9]{64}$/.test(token)) return false;
+  if (cloud)
+    return (await readPrivate(sessionPath(token)))?.value.until > Date.now();
+  if (!fs.existsSync(session)) return false;
   const active = JSON.parse(fs.readFileSync(session, "utf8"));
   return active.until > Date.now() && matches(active.token, token);
 }
-export function logout() {
-  replace(session, { until: 0, token: "" });
+export async function logout(token: string) {
+  if (cloud) await del(sessionPath(token));
+  else replace(session, { until: 0, token: "" });
+}
+
+export async function writeMedia(name: string, bytes: Buffer) {
+  if (cloud) {
+    await put("media/" + name, bytes, options);
+    return;
+  }
+  ensure();
+  const root = path.join(dir, "media");
+  fs.mkdirSync(root, { recursive: true });
+  fs.writeFileSync(path.join(root, name), bytes, { flag: "wx" });
+}
+export async function readMedia(name: string) {
+  if (cloud) {
+    const result = await get("media/" + name, { access: "private" });
+    return result?.stream ?? null;
+  }
+  return new Uint8Array(
+    await fs.promises.readFile(path.join(dir, "media", name)),
+  );
+}
+
+// Stage large files privately. Incomplete uploads expire automatically.
+export async function stagePart(bytes: ArrayBuffer) {
+  const id = randomUUID();
+  await put("staging/" + id, bytes, { ...options, ttlDays: 1 });
+  return id;
+}
+export async function assembleParts(ids: string[]) {
+  const names = ids.map((id) => "staging/" + id);
+  const parts = await Promise.all(
+    names.map(async (name) => {
+      const part = await get(name, { access: "private", useCache: false });
+      if (!part?.stream) throw Error("Missing upload part");
+      return Buffer.from(await new Response(part.stream).arrayBuffer());
+    }),
+  );
+  await del(names);
+  return Buffer.concat(parts);
 }

@@ -29,15 +29,15 @@ Create a sending key at https://resend.com/api-keys and put it in the project ro
 
 Restart the local server after editing. With RESEND_FROM empty, onboarding@resend.dev works only when the receiving address matches the Resend account. Otherwise set RESEND_FROM to an address on a verified domain. A success message means Resend accepted the request. Check the Resend dashboard for delivery status. The local server limits attempts to three per email and ten overall per minute.
 
-## Local portfolio studio
+## Portfolio studio
 
-Visit /anime directly. No public navigation links point there. The first visit creates a random owner key in .portfolio/admin-key.txt. Open the file locally, paste the key into Sign in, and keep it private. Sign out when finished. Each sign-in replaces the previous session and expires after eight hours.
+Visit /anime directly. No public navigation links point there. The first local visit creates a random owner key in .portfolio/admin-key.txt. Open the file locally, paste the key into Sign in, and keep it private. Sign out when finished. Sessions expire after eight hours. Local sign-in replaces the previous session.
 
 Edit the profile, availability, résumé, About card, GitHub snapshot, projects, roles, memories, skills or research. Arrows reorder entries and photos. The first photo is the cover. The GitHub grid stores colour levels separately from the yearly total. Each project needs a unique lower-case slug and can use one of five particle formations. Skills without a bundled logo use the code symbol.
 
 Save changes writes every section together. Refresh a portfolio tab to see the saved version. Discard cancels edits. Load previous save puts the last backup in the editor for review before saving. Export JSON saves a content draft, including paths to media. Import JSON validates a draft before replacing it. Keep a separate copy of .portfolio/media for backups. Uploads are written immediately and retained after entries are removed so previous versions can still use them. Anyone with a media URL can read that file. Upload only files intended for the portfolio.
 
-The defaults come from src/data/content.ts. Once saved, .portfolio/content.json takes precedence. The previous version lives in .portfolio/previous.json. The editor requires one local server with a writable persistent disk. Keep the entire .portfolio folder private and out of source control. Do not copy the owner key or session file into public.
+The defaults come from src/data/content.ts. Once saved, .portfolio/content.json takes precedence. The previous version lives in .portfolio/previous.json. Local editing uses a writable disk. On Vercel, connect a private Blob store with BLOB_READ_WRITE_TOKEN and set PORTFOLIO_ADMIN_KEY as a sensitive production variable. Redeploy after changing these settings. Both domains share production edits, while local drafts remain separate. Production uses the bundled defaults until the first save. Keep the entire .portfolio folder private and out of source control. Do not copy the owner key or session file into public.
 
 ## Explore
 
