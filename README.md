@@ -2,7 +2,7 @@
 
 Aniket Kailash Singanjude's interactive portfolio. Local Next.js App Router project with React, TypeScript, Zustand, React Three Fiber, Drei, Three.js, GLSL, GSAP and Geist. The local editor uses Next.js route handlers and file storage.
 
-## Run locally
+## How to Run locally
 
 Use Node 22 or 24 and npm. In PowerShell, start in D:\Projects\portfolio\intelligence.
 
