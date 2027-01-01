@@ -1,0 +1,101 @@
+{
+  "note": "Illustrative titles, performer aliases and playlists. All audio previews are original instrumentals for this mock catalogue. Actual favourites and credits will be supplied later.",
+  "tracks": [
+    {
+      "id": 1,
+      "title": "Windows Down",
+      "artist": "Mira Das",
+      "seconds": 20,
+      "src": "music/01.audio",
+      "demo": true
+    },
+    {
+      "id": 2,
+      "title": "Half Past Six",
+      "artist": "Anil Bose",
+      "seconds": 18,
+      "src": "music/02.audio",
+      "demo": true
+    },
+    {
+      "id": 3,
+      "title": "Amber Skies",
+      "artist": "Zoya Mir",
+      "seconds": 18,
+      "src": "music/03.audio",
+      "demo": true
+    },
+    {
+      "id": 4,
+      "title": "The Last Train",
+      "artist": "Dev & Mira",
+      "seconds": 21,
+      "src": "music/04.audio",
+      "demo": true
+    },
+    {
+      "id": 5,
+      "title": "Blue Ink",
+      "artist": "Anaya Roy",
+      "seconds": 19,
+      "src": "music/05.audio",
+      "demo": true
+    },
+    {
+      "id": 6,
+      "title": "Slow Letters",
+      "artist": "Dev Mehra",
+      "seconds": 19.7,
+      "src": "music/06.audio",
+      "demo": true
+    },
+    {
+      "id": 7,
+      "title": "Nocturne",
+      "artist": "Ira Sen",
+      "seconds": 20,
+      "src": "music/07.audio",
+      "demo": true
+    },
+    {
+      "id": 8,
+      "title": "City Lights",
+      "artist": "Kabir Dasgupta",
+      "seconds": 16,
+      "src": "music/08.audio",
+      "demo": true
+    },
+    {
+      "id": 9,
+      "title": "Still Awake",
+      "artist": "Meera Shah",
+      "seconds": 21,
+      "src": "music/09.audio",
+      "demo": true
+    },
+    {
+      "id": 10,
+      "title": "Window Seat",
+      "artist": "Nila Rao",
+      "seconds": 12.2,
+      "src": "music/10.audio",
+      "demo": true
+    },
+    {
+      "id": 11,
+      "title": "Paper Moons",
+      "artist": "The Indigo Trio",
+      "seconds": 22,
+      "src": "music/11.audio",
+      "demo": true
+    },
+    {
+      "id": 12,
+      "title": "First Light",
+      "artist": "Rhea Joseph",
+      "seconds": 17.5,
+      "src": "music/12.audio",
+      "demo": true
+    }
+  ]
+}

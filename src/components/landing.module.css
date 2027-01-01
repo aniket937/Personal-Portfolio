@@ -100,6 +100,7 @@
   background: #091526bf;
   color: white;
 }
+.hero .actions a.music { padding: 10px; min-width: 40px; text-align:center; font-size: 17px; }
 .hero .actions button {
   background: #f0f7ff;
   color: #041023;

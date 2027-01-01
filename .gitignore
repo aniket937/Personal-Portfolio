@@ -30,6 +30,12 @@ node_modules/
 *.p12
 *.pfx
 
+# Listening Room source kit, reference media and build brief
+# Keep the runtime assets in public/room tracked.
+Listening-Room-Kit/
+Listening-Room-Kit*.zip
+Listening-Room-Codex-Prompt.md
+
 # Local QA captures, test reports and coverage
 /qa/
 /test-results/

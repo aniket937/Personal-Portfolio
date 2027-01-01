@@ -1,0 +1,517 @@
+{
+  "space": [
+    1672,
+    941
+  ],
+  "books": [
+    {
+      "id": "monsoon",
+      "title": "Monsoon",
+      "colour": "teal",
+      "quad": [
+        [
+          137,
+          19
+        ],
+        [
+          359,
+          14
+        ],
+        [
+          368,
+          292
+        ],
+        [
+          136,
+          301
+        ]
+      ],
+      "trackIds": [
+        9,
+        7,
+        6,
+        2,
+        5,
+        10
+      ],
+      "note": "A few drops on the window and I reach for these."
+    },
+    {
+      "id": "old-hindi",
+      "title": "Old Hindi",
+      "colour": "brick",
+      "quad": [
+        [
+          410,
+          13
+        ],
+        [
+          638,
+          8
+        ],
+        [
+          641,
+          293
+        ],
+        [
+          410,
+          294
+        ]
+      ],
+      "trackIds": [
+        2,
+        6,
+        9,
+        4,
+        11,
+        10
+      ],
+      "note": "A little radio playing in the next room."
+    },
+    {
+      "id": "slow-sundays",
+      "title": "Slow Sundays",
+      "colour": "sage",
+      "quad": [
+        [
+          702,
+          17
+        ],
+        [
+          914,
+          29
+        ],
+        [
+          896,
+          306
+        ],
+        [
+          680,
+          295
+        ]
+      ],
+      "trackIds": [
+        4,
+        12,
+        1,
+        7,
+        10,
+        5
+      ],
+      "note": "For mornings when the tea can go cold."
+    },
+    {
+      "id": "road-trips",
+      "title": "Road Trips",
+      "colour": "ochre",
+      "quad": [
+        [
+          134,
+          322
+        ],
+        [
+          361,
+          314
+        ],
+        [
+          373,
+          586
+        ],
+        [
+          145,
+          596
+        ]
+      ],
+      "trackIds": [
+        3,
+        8,
+        1,
+        12,
+        5,
+        10
+      ],
+      "note": "I call the window seat and the music."
+    },
+    {
+      "id": "after-hours",
+      "title": "After Hours",
+      "colour": "midnight",
+      "quad": [
+        [
+          407,
+          314
+        ],
+        [
+          637,
+          314
+        ],
+        [
+          638,
+          591
+        ],
+        [
+          406,
+          593
+        ]
+      ],
+      "trackIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "note": "For the nights I keep saying “just one more song.”"
+    },
+    {
+      "id": "on-repeat",
+      "title": "On Repeat",
+      "colour": "wine",
+      "quad": [
+        [
+          681,
+          314
+        ],
+        [
+          906,
+          326
+        ],
+        [
+          891,
+          597
+        ],
+        [
+          666,
+          589
+        ]
+      ],
+      "trackIds": [
+        10,
+        5,
+        8,
+        3,
+        1,
+        6
+      ],
+      "note": "The ones I play again before the last note."
+    },
+    {
+      "id": "indie",
+      "title": "Indie",
+      "colour": "forest",
+      "quad": [
+        [
+          145,
+          616
+        ],
+        [
+          367,
+          611
+        ],
+        [
+          375,
+          906
+        ],
+        [
+          150,
+          914
+        ]
+      ],
+      "trackIds": [
+        1,
+        3,
+        5,
+        12,
+        8,
+        7
+      ],
+      "note": "A handful of tunes for a long walk home."
+    },
+    {
+      "id": "ghazals",
+      "title": "Ghazals",
+      "colour": "plum",
+      "quad": [
+        [
+          410,
+          609
+        ],
+        [
+          632,
+          606
+        ],
+        [
+          633,
+          900
+        ],
+        [
+          411,
+          906
+        ]
+      ],
+      "trackIds": [
+        6,
+        9,
+        2,
+        7,
+        11,
+        4
+      ],
+      "note": "A pause between two lines."
+    },
+    {
+      "id": "favourites",
+      "title": "Favourites",
+      "colour": "peacock",
+      "quad": [
+        [
+          674,
+          610
+        ],
+        [
+          896,
+          616
+        ],
+        [
+          892,
+          908
+        ],
+        [
+          664,
+          905
+        ]
+      ],
+      "trackIds": [
+        11,
+        10,
+        9,
+        8,
+        2,
+        12,
+        5,
+        1
+      ],
+      "note": "I would put these on a tape for a friend."
+    }
+  ],
+  "player": {
+    "box": [
+      983,
+      280,
+      610,
+      465
+    ],
+    "disc": [
+      1228.85,
+      500.95,
+      216
+    ],
+    "labelRadius": 77,
+    "spindleRadius": 8,
+    "tonearm": {
+      "box": [
+        1365,
+        270,
+        235,
+        420
+      ],
+      "pivot": [
+        1513.7,
+        367.7
+      ],
+      "angleDeg": [
+        0,
+        13.3,
+        14.1
+      ]
+    },
+    "transport": [
+      1026,
+      682,
+      25
+    ],
+    "volume": [
+      1528,
+      692,
+      26
+    ],
+    "lever": [
+      1529,
+      637,
+      17,
+      42
+    ]
+  },
+  "lamp": {
+    "shade": [
+      1475,
+      52,
+      138,
+      143
+    ],
+    "base": [
+      1369,
+      179,
+      81
+    ],
+    "pull": [
+      1468,
+      258,
+      24
+    ],
+    "chainStart": [
+      1468,
+      194
+    ]
+  },
+  "props": {
+    "glasses": [
+      973,
+      134,
+      221,
+      121
+    ],
+    "flower": [
+      1077,
+      19,
+      211,
+      251
+    ],
+    "photos": [
+      1060,
+      751,
+      361,
+      177
+    ]
+  },
+  "bookOpen": {
+    "box": [
+      51,
+      190.5,
+      902,
+      556.5
+    ],
+    "seamX": 502,
+    "textureSize": [
+      1561,
+      1008
+    ],
+    "textureBox": [
+      18,
+      14,
+      1527,
+      937
+    ],
+    "textureSpineX": 779.4,
+    "ribbonEnd": [
+      780,
+      999
+    ],
+    "contentLeft": [
+      136,
+      99,
+      570,
+      755
+    ],
+    "contentRight": [
+      849,
+      99,
+      573,
+      755
+    ],
+    "rowBaselines": [
+      336,
+      474,
+      612,
+      750
+    ],
+    "rowSubline": 47
+  },
+  "layers": {
+    "cover-monsoon": [
+      136,
+      14,
+      233,
+      288
+    ],
+    "cover-old-hindi": [
+      410,
+      8,
+      232,
+      287
+    ],
+    "cover-slow-sundays": [
+      680,
+      17,
+      235,
+      290
+    ],
+    "cover-road-trips": [
+      134,
+      314,
+      240,
+      283
+    ],
+    "cover-after-hours": [
+      406,
+      314,
+      233,
+      280
+    ],
+    "cover-on-repeat": [
+      666,
+      314,
+      241,
+      284
+    ],
+    "cover-indie": [
+      145,
+      611,
+      231,
+      304
+    ],
+    "cover-ghazals": [
+      410,
+      606,
+      224,
+      301
+    ],
+    "cover-favourites": [
+      664,
+      610,
+      233,
+      299
+    ],
+    "label": [
+      1150,
+      422,
+      158,
+      158
+    ],
+    "spindle": [
+      1218,
+      490,
+      22,
+      22
+    ],
+    "chain": [
+      1455,
+      194,
+      26,
+      77
+    ],
+    "brass-knob": [
+      1509,
+      673,
+      38,
+      39
+    ]
+  }
+}

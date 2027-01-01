@@ -1,3 +1,4 @@
+import Link from "next/link";
 ﻿import { useNetworks } from "./useNetworks";
 import { useRef, useState } from "react";
 import Image from "next/image";
@@ -57,6 +58,7 @@ export function Home({ go }: { go: (path: string) => void }) {
         <div className={s.actions}>
           <button onClick={() => go("/contact")}>Let’s Talk ↗</button>
           {resume}
+          <Link prefetch={false} className={s.music} href="/music" title="Listening Room" aria-label="Listening Room">♫</Link>
         </div>
       </div>
       <dialog
